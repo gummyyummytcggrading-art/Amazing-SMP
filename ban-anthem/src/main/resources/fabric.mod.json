@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "lifesmp_ban_anthem",
+  "version": "${version}",
+  "name": "LifeSMP Ban Anthem",
+  "description": "Operator-only targeted looping anthem command for LifeSMP.",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "net.lifesmp.bananthem.BanAnthemMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
