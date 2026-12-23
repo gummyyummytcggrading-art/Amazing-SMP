@@ -6,11 +6,12 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 
@@ -19,7 +20,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BanAnthemMod implements ModInitializer {
-    private static final ResourceLocation SOUND_ID = ResourceLocation.fromNamespaceAndPath("lifesmp_ban_anthem", "ban_anthem");
+    private static final ResourceLocation SOUND_ID = Identifier.fromNamespaceAndPath("lifesmp_ban_anthem", "ban_anthem");
     private static final SoundEvent BAN_ANTHEM = SoundEvent.createVariableRangeEvent(SOUND_ID);
     private static final long REPLAY_INTERVAL_TICKS = 2270L;
     private static final Map<UUID, Long> NEXT_PLAY_TICK = new ConcurrentHashMap<>();
@@ -30,7 +31,7 @@ public final class BanAnthemMod implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("bananthem")
-                .requires(source -> source.hasPermission(2))
+                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                 .then(Commands.literal("stopall")
                     .executes(context -> {
                         stopAll(context.getSource().getServer());
@@ -47,7 +48,7 @@ public final class BanAnthemMod implements ModInitializer {
                                 return 0;
                             }
                             stop(target);
-                            context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("Stopped the ban anthem for " + target.getGameProfile().getName() + "."), true);
+                            context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("Stopped the ban anthem for " + target.getGameProfile().name() + "."), true);
                             return 1;
                         })))
                 .then(Commands.argument("player", StringArgumentType.word())
@@ -58,7 +59,7 @@ public final class BanAnthemMod implements ModInitializer {
                             context.getSource().sendFailure(net.minecraft.network.chat.Component.literal("That player is not online."));
                             return 0;
                         }
-                        NEXT_PLAY_TICK.put(target.getUUID(), context.getSource().getServer().getTickCount());
+                        NEXT_PLAY_TICK.put(target.getUUID(), (long) context.getSource().getServer().getTickCount());
                         play(target);
                         context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("Playing the LifeSMP ban anthem for " + target.getGameProfile().getName() + " until stopped."), true);
                         return 1;
@@ -83,7 +84,7 @@ public final class BanAnthemMod implements ModInitializer {
     }
 
     private static void play(ServerPlayer player) {
-        player.playSound(BAN_ANTHEM, SoundSource.MASTER, 1.0F, 1.0F);
+        player.playSound(BAN_ANTHEM, 1.0F, 1.0F);
     }
 
     private static void stop(ServerPlayer player) {
