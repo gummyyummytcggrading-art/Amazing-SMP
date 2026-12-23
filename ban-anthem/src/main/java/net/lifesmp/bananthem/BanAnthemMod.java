@@ -20,7 +20,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BanAnthemMod implements ModInitializer {
-    private static final ResourceLocation SOUND_ID = Identifier.fromNamespaceAndPath("lifesmp_ban_anthem", "ban_anthem");
+    private static final Identifier SOUND_ID = Identifier.fromNamespaceAndPath("lifesmp_ban_anthem", "ban_anthem");
     private static final SoundEvent BAN_ANTHEM = SoundEvent.createVariableRangeEvent(SOUND_ID);
     private static final long REPLAY_INTERVAL_TICKS = 2270L;
     private static final Map<UUID, Long> NEXT_PLAY_TICK = new ConcurrentHashMap<>();
@@ -61,7 +61,7 @@ public final class BanAnthemMod implements ModInitializer {
                         }
                         NEXT_PLAY_TICK.put(target.getUUID(), (long) context.getSource().getServer().getTickCount());
                         play(target);
-                        context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("Playing the LifeSMP ban anthem for " + target.getGameProfile().getName() + " until stopped."), true);
+                        context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("Playing the LifeSMP ban anthem for " + target.getGameProfile().name() + " until stopped."), true);
                         return 1;
                     }))
             );
