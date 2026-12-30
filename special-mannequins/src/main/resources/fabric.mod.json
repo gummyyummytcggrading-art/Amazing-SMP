@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "lifesmp_special_mannequins",
+  "version": "${version}",
+  "name": "LifeSMP Special Mannequins",
+  "description": "Operator-configurable mannequins that run commands as the player who clicks them.",
+  "authors": ["LifeSMP"],
+  "environment": "server",
+  "entrypoints": {
+    "main": ["net.lifesmp.mannequins.SpecialMannequinsMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
