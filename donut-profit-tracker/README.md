@@ -9,3 +9,5 @@ Latest 26.3 SDL key handling.
 Updated keypad constants for Minecraft 26.3.
 
 Fix LocalPlayer chat API signatures.
+
+Correct all message calls to 26.3 sendSystemMessage.
