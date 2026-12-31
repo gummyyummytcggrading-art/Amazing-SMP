@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "donut_profit_tracker",
+  "version": "${version}",
+  "name": "Donut Profit Tracker",
+  "description": "Tracks money earned, spent, and net profit from visible server chat transactions.",
+  "authors": ["WyGuyMC"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.lifesmp.donutprofit.DonutProfitTracker"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
