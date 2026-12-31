@@ -28,9 +28,9 @@ public class DonutProfitTracker implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY =
         KeyMapping.Category.register(Identifier.fromNamespaceAndPath("donut_profit_tracker", "main"));
     private static final KeyMapping OPEN_KEY =
-        new KeyMapping("key.donut_profit_tracker.open", InputConstants.KEY_KP_7, CATEGORY);
+        new KeyMapping("key.donut_profit_tracker.open", InputConstants.Type.KEYBOARD.getOrCreate(95), CATEGORY);
     private static final KeyMapping RESET_KEY =
-        new KeyMapping("key.donut_profit_tracker.reset", InputConstants.KEY_KP_8, CATEGORY);
+        new KeyMapping("key.donut_profit_tracker.reset", InputConstants.Type.KEYBOARD.getOrCreate(96), CATEGORY);
 
     private static final Pattern[] SPENT = {
         Pattern.compile("(?i)(?:you )?(?:bought|purchased) .{0,120}?(?:for|cost|at)\\s*\\$?([\\d,]+(?:\\.\\d+)?)"),
@@ -70,7 +70,7 @@ public class DonutProfitTracker implements ClientModInitializer {
                     earned = 0;
                     transactions.clear();
                     save();
-                    client.player.displayClientMessage(Component.literal("[Profit Tracker] Stats reset."), false);
+                    client.gui.getChat().addMessage(Component.literal("[Profit Tracker] Stats reset."));
                 }
             }
         });
