@@ -1,3 +1,5 @@
 # Donut Profit Tracker
 
 Fabric client mod for Minecraft 26.3. Press Numpad 7 to open the tracker. Stats are saved in config/donut-profit-tracker.json.
+
+Build uses the 26.3 non-remapped Loom setup.
