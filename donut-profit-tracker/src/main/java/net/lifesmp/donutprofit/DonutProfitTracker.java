@@ -28,9 +28,9 @@ public class DonutProfitTracker implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY =
         KeyMapping.Category.register(Identifier.fromNamespaceAndPath("donut_profit_tracker", "main"));
     private static final KeyMapping OPEN_KEY =
-        new KeyMapping("key.donut_profit_tracker.open", InputConstants.Type.KEYBOARD.getOrCreate(95), CATEGORY);
+        new KeyMapping("key.donut_profit_tracker.open", InputConstants.KEY_NUMPAD7, CATEGORY);
     private static final KeyMapping RESET_KEY =
-        new KeyMapping("key.donut_profit_tracker.reset", InputConstants.Type.KEYBOARD.getOrCreate(96), CATEGORY);
+        new KeyMapping("key.donut_profit_tracker.reset", InputConstants.KEY_NUMPAD8, CATEGORY);
 
     private static final Pattern[] SPENT = {
         Pattern.compile("(?i)(?:you )?(?:bought|purchased) .{0,120}?(?:for|cost|at)\\s*\\$?([\\d,]+(?:\\.\\d+)?)"),
@@ -70,14 +70,14 @@ public class DonutProfitTracker implements ClientModInitializer {
                     earned = 0;
                     transactions.clear();
                     save();
-                    client.gui.getChat().addMessage(Component.literal("[Profit Tracker] Stats reset."));
+                    client.player.sendSystemMessage(Component.literal("[Profit Tracker] Stats reset."));
                 }
             }
         });
     }
 
     private void showStats(net.minecraft.client.player.LocalPlayer player) {
-        player.displayClientMessage(Component.literal("========== DONUT PROFIT TRACKER =========="), false);
+        player.sendSystemMessage(Component.literal("========== DONUT PROFIT TRACKER =========="), false);
         player.displayClientMessage(Component.literal("Total spent:  $" + MONEY.format(spent)), false);
         player.displayClientMessage(Component.literal("Total earned: $" + MONEY.format(earned)), false);
         double net = earned - spent;
