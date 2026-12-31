@@ -77,8 +77,8 @@ public class DonutProfitTracker implements ClientModInitializer {
     }
 
     private void showStats(net.minecraft.client.player.LocalPlayer player) {
-        player.sendSystemMessage(Component.literal("========== DONUT PROFIT TRACKER =========="), false);
-        player.displayClientMessage(Component.literal("Total spent:  $" + MONEY.format(spent)), false);
+        player.sendSystemMessage(Component.literal("========== DONUT PROFIT TRACKER =========="));
+        player.sendSystemMessage(Component.literal("Total spent:  $" + MONEY.format(spent)), false);
         player.displayClientMessage(Component.literal("Total earned: $" + MONEY.format(earned)), false);
         double net = earned - spent;
         player.displayClientMessage(Component.literal("Net profit:   " + (net >= 0 ? "+$" : "-$") + MONEY.format(Math.abs(net))), false);
