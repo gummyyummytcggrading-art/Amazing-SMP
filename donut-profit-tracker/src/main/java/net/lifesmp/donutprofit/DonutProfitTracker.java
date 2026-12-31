@@ -78,19 +78,19 @@ public class DonutProfitTracker implements ClientModInitializer {
 
     private void showStats(net.minecraft.client.player.LocalPlayer player) {
         player.sendSystemMessage(Component.literal("========== DONUT PROFIT TRACKER =========="));
-        player.sendSystemMessage(Component.literal("Total spent:  $" + MONEY.format(spent)), false);
-        player.displayClientMessage(Component.literal("Total earned: $" + MONEY.format(earned)), false);
+        player.sendSystemMessage(Component.literal("Total spent:  $" + MONEY.format(spent)));
+        player.sendSystemMessage(Component.literal("Total earned: $" + MONEY.format(earned)));
         double net = earned - spent;
-        player.displayClientMessage(Component.literal("Net profit:   " + (net >= 0 ? "+$" : "-$") + MONEY.format(Math.abs(net))), false);
-        player.displayClientMessage(Component.literal("Recent transactions:"), false);
+        player.sendSystemMessage(Component.literal("Net profit:   " + (net >= 0 ? "+$" : "-$") + MONEY.format(Math.abs(net))));
+        player.sendSystemMessage(Component.literal("Recent transactions:"));
         synchronized (transactions) {
             for (int i = 0; i < Math.min(8, transactions.size()); i++) {
                 Transaction t = transactions.get(i);
-                player.displayClientMessage(Component.literal(
-                    (t.kind.equals("SPENT") ? "- $" : "+ $") + MONEY.format(t.amount) + " | " + trim(t.message, 70)), false);
+                player.sendSystemMessage(Component.literal(
+                    (t.kind.equals("SPENT") ? "- $" : "+ $") + MONEY.format(t.amount) + " | " + trim(t.message, 70)));
             }
         }
-        player.displayClientMessage(Component.literal("Numpad 8 resets stats. Numpad 7 opens this report."), false);
+        player.sendSystemMessage(Component.literal("Numpad 8 resets stats. Numpad 7 opens this report."));
     }
 
     private void inspect(String raw) {
